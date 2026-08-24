@@ -12,16 +12,26 @@
  * more details.
  *
  *****************************************************************************/
+#include <linux/printk.h>
 #include <drv_types.h>
+#include "platform_ops.h"
 
+/*
+* Return:
+* 0 on success, negative error code on failure
+*/
 int platform_wifi_power_on(void)
 {
-        return 0;
+	pr_info("%s: set_usb_wifi_power(1)\n", __func__);
+	set_usb_wifi_power(1);
+
+	return 0;
 }
 
 void platform_wifi_power_off(void)
 {
-
+	pr_info("%s: set_usb_wifi_power(0)\n", __func__);
+	set_usb_wifi_power(0);
 }
 
 void platform_wifi_get_oob_irq(int *oob_irq)
